@@ -1,40 +1,29 @@
 import streamlit as st
+from constants.nav_pages import NAV_PAGES
 
 st.set_page_config(
     page_title="Generative and optimization",
-    page_icon=":slightly_smiling_face:",
     layout="wide",
 )
 
+
+# Build st.Page objects from the dict
+pages_dict = {}
+for section, page_list in NAV_PAGES.items():
+    pages_dict[section] = [
+        st.Page(
+            page["file"],
+            title=page["title"],
+            icon=page["icon"],
+            default=page.get("default", False),
+            url_path=page.get("url_path"),
+        )
+        for page in page_list
+    ]
+
 nav = st.navigation(
     position="top",
-    pages=[
-        st.Page("pages/home.py", title="Home", icon=":material/home:", default=True),
-        st.Page(
-            "pages/random_stochastic_2d.py",
-            title="2D Design Explorer (Random / Stochastic)",
-            icon=":material/scatter_plot:",
-            url_path="random-2d",
-        ),
-        st.Page(
-            "pages/random_stochastic_3d.py",
-            title="3D Design Explorer (Random / Stochastic)",
-            icon=":material/scatter_plot:",
-            url_path="random-3d",
-        ),
-        st.Page(
-            "pages/nsga2_2d.py",
-            title="2D Design Explorer (NSGA-II)",
-            icon=":material/auto_awesome:",
-            url_path="nsga2-2d",
-        ),
-        st.Page(
-            "pages/nsga2_3d.py",
-            title="3D Design Explorer (NSGA-II)",
-            icon=":material/auto_awesome:",
-            url_path="nsga2-3d",
-        ),
-    ],
+    pages=pages_dict,
 )
 
 nav.run()

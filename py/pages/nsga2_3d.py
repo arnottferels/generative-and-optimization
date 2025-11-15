@@ -8,7 +8,9 @@ from pymoo.optimize import minimize
 from pymoo.core.problem import ElementwiseProblem
 from pymoo.util.nds.non_dominated_sorting import NonDominatedSorting
 
-from constants import (
+from constants.steps_to_use import STEPS_TO_USE_NSGA_3D
+from constants.metadata import AUTHOR
+from constants.config import (
     MIN_VAL,
     MAX_VAL,
     COLOR_DEFAULT,
@@ -27,40 +29,19 @@ from constants import (
     MAX_INDEX,
     DEFAULT_INDEX,
 )
+from components.footer import footer
+from constants.see_also import SEE_ALSO_NSGA_3D
 
 st.title("3D Design Explorer (NSGA-II)")
 
 with st.expander("Information", expanded=False):
     st.subheader("Steps to use")
-    st.markdown(
-        """
-**Data:** The app runs NSGA-II to optimize box designs for volume (maximize) and surface area (minimize).  
 
-1. Adjust sliders to set the number of designs, seed, top N, and selected index.  
-2. Check the JSON panel for detailed metadata of the selected design.  
-3. View the 3D box to see `Width x Length x Height` visually.  
-4. Explore the [scatter plot](#scatter-plot) and [table](#table) to compare all designs and Pareto-optimal ones.  
-"""
-    )
+    st.markdown(STEPS_TO_USE_NSGA_3D)
 
     st.subheader("See also")
-    col1, col2 = st.columns(2)
-    with col1:
-        st.markdown(
-            """
-**Random / Stochastic:**  
-- [2D version](/random-2d)  
-- [3D version](/random-3d)  
-"""
-        )
-    with col2:
-        st.markdown(
-            """
-**NSGA-II MOO:**  
-- [2D version](/nsga2-2d)  
-- [3D version](/nsga2-3d) (current page)  
-"""
-        )
+    st.markdown(SEE_ALSO_NSGA_3D)
+
 
 # --- Sliders ---
 row1_col1, row1_col2 = st.columns([1, 2])
@@ -129,8 +110,25 @@ class BoxProblem(ElementwiseProblem):
         out["F"] = [-volume, surface]
 
 
+import time
+
+start_time = time.time()
+
+
 algo = NSGA2(pop_size=n_designs, eliminate_duplicates=True)
 res = minimize(BoxProblem(), algo, ("n_gen", 100), seed=seed, verbose=False)
+
+
+end_time = time.time()
+elapsed_time = end_time - start_time
+
+
+if elapsed_time < 1:
+    # less than 1 second -> show in milliseconds
+    st.info(f"Computation time: {elapsed_time*1000:g} ms")
+else:
+    st.info(f"Computation time: {elapsed_time:g} s")
+
 
 X, Y, Z = res.X[:, 0], res.X[:, 1], res.X[:, 2]
 Volume = np.round(X * Y * Z, 2)
@@ -224,7 +222,7 @@ if 0 <= sel_idx < len(top_data):
             height=400,
             showlegend=False,
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
 # --- Scatter plot and table ---
 row2_col1, row2_col2 = st.columns(2)
@@ -270,3 +268,6 @@ with row2_col1:
 with row2_col2:
     st.subheader("Table")
     st.dataframe(top_data, height=500)
+
+
+footer(AUTHOR)

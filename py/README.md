@@ -1,20 +1,26 @@
+# Demo
+
+Try the demo [here](https://generative-and-optimization.streamlit.app/).
+
 # Local Setup
 
-This project uses Python. Download it here:
+This project uses Python. Download it here:  
 [https://www.python.org/downloads/](https://www.python.org/downloads/)
 
 Python code is in the `py` folder.
 
-## Steps (Windows)
+## Steps
+
+The steps below are for Windows; adjust paths for macOS or Linux as needed.
 
 ```powershell
 cd py
 
-# create virtual environment
-python -m venv venv
+# create virtual environment using Python 3.13
+py -3.13 -m venv venv
 
 # activate environment
-venv\Scripts\activate
+.\venv\Scripts\activate
 
 # install dependencies
 python -m pip install -r requirements.txt
@@ -23,13 +29,9 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Notes
+## General Notes
 
-- Python files are in the `py` folder.
-- Grasshopper files are in the `gh` folder.
-- Course notes are in the `docs` folder.
-- Commands above are for Windows. On macOS or Linux, activate the environment with:
-
-  ```bash
-  source venv/bin/activate
-  ```
+- See the main [README](../README.md) for the full project overview.
+- Python code and setup files are in the `py` folder. See [README](../py/README.md) for details.
+- Grasshopper definitions are in the `gh` folder. See [README](../gh/README.md) for details.
+- Course notes are in the `docs` folder. See [README](../docs/README.md) for details.
